@@ -1,4 +1,4 @@
-# Day 1 - Self-check (answered without notes)
+# Day 1 - Self-check (draft - to be rewritten without notes)
 
 ## Cookie vs bearer-token authentication
 

@@ -1,11 +1,11 @@
 -- Day 1 (D1.6): prove the basket row created through the eShopOnWeb UI exists.
--- Run in SSMS against the catalog database: eShopCatalog_<name>
+-- Run in SSMS against the catalog database: eShopCatalog_RohitSharavan on (localdb)\MSSQLLocalDB
 --
 -- When a logged-in user adds an item, eShopOnWeb stores the basket with
 -- BuyerId = the user's login name (demouser@microsoft.com).
 -- Anonymous baskets use a GUID from the basket cookie as BuyerId instead.
 
-USE [eShopCatalog_<name>];   -- TODO: replace <name> with your database suffix
+USE [eShopCatalog_RohitSharavan];
 GO
 
 -- 1. The basket and every item in it, with product name and line total

@@ -10,11 +10,31 @@
   core terms, average vs median vs p90, USE and RED. See [day01-perf-basics.md](day01-perf-basics.md).
 - **D1.4 HTTP:** status codes under load, cookie vs bearer auth, keep-alive/TLS, caching,
   compression, redirects, OpenAPI, and my list of dynamic values. See [day01-http.md](day01-http.md).
-- **D1.5 TodoApi:** built in `/apps/TodoApi` (.NET 8). CRUD tested; lab endpoints
+- **D1.5 TodoApi:** built in `/apps/TodoApi` (.NET 8). CRUD and lab endpoints tested with curl; lab endpoints
   `/lab/delay/{ms}`, `/lab/status/{code}`, `/lab/payload/{kb}`, `/lab/echo` work in Release
   (`/lab/delay/2000` took 2.14 s, `/lab/status/500` returned 500).
-- **D1.6 eShopOnWeb:** cloned (`dotnet8` branch) into `/apps/eShopOnWeb`; basket query written in
-  [day01-basket.sql](day01-basket.sql).
+- **D1.6 eShopOnWeb:** cloned (`dotnet8` branch) into `/apps/eShopOnWeb`; connection strings in
+  user secrets for Web and PublicApi; both databases created with `dotnet ef database update` on
+  LocalDB; logged in as demouser, added an item to the basket, and proved the row with
+  [day01-basket.sql](day01-basket.sql) (basket 2, .NET Bot Black Sweatshirt, quantity 1).
+
+## D1.6 screenshots
+
+Store:
+
+![Store, logged in as demouser](screenshots/store-logged-in.png)
+![Basket with one item](screenshots/store-basket.png)
+
+Public API Swagger:
+
+![Public API Swagger - top](screenshots/publicapi-swagger.png)
+![Public API Swagger - catalog items](screenshots/publicapi-swagger-2.png)
+![Public API Swagger - catalog types and schemas](screenshots/publicapi-swagger-3.png)
+
+Tables and basket query:
+
+![Catalog database tables](screenshots/ssms-tables.png)
+![Basket query result](screenshots/basket-query.png)
 
 ## Key learnings
 
@@ -32,13 +52,14 @@
   `C:\tools`; .NET 8 was installed with admin credentials.
 - `python` resolves to MSYS2's Python first on PATH, so I use `py` instead.
 - The latest eShopOnWeb `main` needs the .NET 11 SDK, so I used the repository's `dotnet8` branch.
+- L&D asked me to use LocalDB (Windows Authentication) instead of the Psiog SQL Server.
 
 ## Open items
 
-- [ ] Screenshots: Plugins Manager, SSMS databases, eShop store, Public API Swagger, tables
+- [ ] Screenshot: SSMS showing both eShop databases
 - [ ] D1.3: answer the three "The big picture" self-check questions
-- [ ] D1.6: user secrets + `dotnet ef database update` against the Psiog SQL Server, log in as
-      demouser, add to basket, run the basket query
+- [ ] D1.5: test every endpoint in the Swagger UI
+- [ ] D1.3, D1.4, D1.7: rewrite notes and self-check answers in my own words
 - [ ] Push to GitHub
 
 ## Today's most important idea (60 seconds)
