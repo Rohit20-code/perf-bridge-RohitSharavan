@@ -1,0 +1,12 @@
+# Raw test output - large, regenerated on every run
+results/
+*.jtl
+*.log
+
+# .NET build output
+bin/
+obj/
+
+# Lighthouse run output
+.lighthouseci/
+lighthouse/runs/
