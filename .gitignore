@@ -7,6 +7,9 @@ results/
 bin/
 obj/
 
+# Third-party app cloned for testing (has its own git repo)
+apps/eShopOnWeb/
+
 # Lighthouse run output
 .lighthouseci/
 lighthouse/runs/
