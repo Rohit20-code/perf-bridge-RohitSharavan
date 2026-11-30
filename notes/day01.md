@@ -55,7 +55,7 @@ Tables and basket query:
 
 - [ ] D1.3: the three "The big picture" self-check questions
 - [ ] D1.5: test the remaining endpoints in the Swagger UI
-- [ ] Push to GitHub
+- [x] Push to GitHub
 
 ## Today's most important idea (60 seconds)
 
