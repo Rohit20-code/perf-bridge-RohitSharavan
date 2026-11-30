@@ -2,118 +2,121 @@
 
 ## 1. Why performance testing matters
 
-- **Speed** - users leave when pages are slow; every extra second costs conversions. We measure
-  how fast each transaction responds, not just whether it works.
-- **Stability** - an app that is fast for 5 minutes but leaks memory or drops connections after
-  6 hours is not production-ready. We check that behaviour stays the same over time.
-- **Scalability** - when users double, does the system keep response times by adding resources,
-  or does it fall over? We check how performance changes as load grows.
-- **Capacity** - how many users / transactions per second the current hardware can serve before
-  breaking the NFR. This tells the business when it must scale or buy more.
+A functional test tells me the app works for one person. A performance test tells me whether it
+still works when many people use it at once, for a long time, on the hardware we actually have.
+It covers four things:
 
-Functional tests prove *it works for one user*; performance tests prove *it keeps working for
-many users, for a long time, on the hardware we actually have*.
+- **Speed:** people leave slow pages, so I need to know how long each step takes.
+- **Stability:** an app can look fine for five minutes and still fail after six hours because of a
+  memory leak or lost connections.
+- **Scalability:** when users double, does the app keep up if we add resources, or does it fall over?
+- **Capacity:** how much load the current setup can take before it misses its targets. This tells
+  the business when to scale.
 
-## 2. Test types and the question each answers
+## 2. Test types and the question each one answers
 
-| Test type | Question it answers |
+| Test type | The question it answers |
 |---|---|
-| **Smoke** | Does the script and environment work at all with 1-2 users? (sanity check before real runs) |
-| **Load** | Does the system meet its NFRs at expected / peak normal load? |
-| **Stress** | Where does it break, and how does it fail (gracefully or badly)? Push past peak until errors. |
-| **Spike** | What happens when load jumps suddenly (flash sale, marketing email) and then drops? Does it recover? |
-| **Soak (endurance)** | Does it stay stable over many hours - memory leaks, connection-pool exhaustion, growing logs? |
-| **Volume** | Does it still perform when the database / files are large (millions of rows), not just when empty? |
-| **Scalability** | If I add CPU / instances, does throughput grow in proportion? |
-| **Capacity** | What is the maximum load the system can take while still meeting the NFR? |
-| **Baseline** | What are today's numbers, so future runs have something to compare against? |
-| **Benchmark** | How do we compare against a standard, competitor or previous release under the same conditions? |
+| Smoke | Do my script and environment work at all with one or two users? |
+| Load | Does the system meet its targets at the expected load, including the usual peak? |
+| Stress | Where does it break, and does it fail gracefully or badly? |
+| Spike | What happens when load jumps suddenly, like during a flash sale, and does it recover? |
+| Soak | Does it stay healthy over many hours, or do leaks and used-up connections show up? |
+| Volume | Is it still fast when the database holds a lot of data? |
+| Scalability | If I add CPU or servers, does throughput grow to match? |
+| Capacity | What is the most load it can handle while still meeting the targets? |
+| Baseline | What are the numbers today, so I have something to compare later runs against? |
+| Benchmark | How do we compare with a standard, a competitor or the previous release? |
 
-## 3. Performance-testing lifecycle
+## 3. The performance testing lifecycle
 
-1. **Requirements** - collect NFRs: which transactions, what response time, what load, what error rate.
-2. **Planning** - decide test types, scope, environment, tools, schedule, entry/exit criteria.
-3. **Workload model** - turn business volumes into a test: which journeys, what mix (%), how many
-   users, TPS per transaction, think time, pacing.
-4. **Scripting** - record/write JMeter scripts, add correlation (dynamic values), parameterisation
-   (test data), assertions, transaction names.
-5. **Environment and test data** - production-like environment, enough unique users/products,
-   data reset between runs.
-6. **Execution** - smoke first, then baseline, then the planned tests with proper ramp-up.
-7. **Monitoring** - watch servers, database, app during the run (CPU, memory, DB waits, GC, errors).
-8. **Analysis** - compare results to NFRs, find where time is spent, correlate client numbers
-   with server metrics to locate the bottleneck.
-9. **Reporting** - pass/fail per NFR, graphs, findings, risks, recommendations - in language
+1. **Requirements:** agree which transactions matter, how fast they must be, at what load, and how
+   many errors are acceptable.
+2. **Planning:** choose the test types, scope, environment, tools, dates, and when testing can start
+   and stop.
+3. **Workload model:** turn business numbers into a test: which user journeys, in what mix, how many
+   users, what TPS, with what think time and pacing.
+4. **Scripting:** build the JMeter scripts, handle dynamic values (correlation), feed in test data
+   and add assertions.
+5. **Environment and test data:** get an environment close to production, with enough users and
+   products, and a way to reset the data.
+6. **Execution:** run a smoke test first, then a baseline, then the planned tests.
+7. **Monitoring:** watch the app, servers and database while the test runs.
+8. **Analysis:** compare results with the targets and match slow periods to server metrics to find
+   the bottleneck.
+9. **Reporting:** say what passed and failed, show the evidence, and recommend next steps in words
    stakeholders understand.
-10. **Tuning** - developers / DBAs fix the bottleneck (index, cache, pool size, code).
-11. **Retest** - run the same test again and compare with the baseline to prove the fix helped.
+10. **Tuning:** developers or DBAs fix the problem, for example with an index, a cache or a bigger pool.
+11. **Retest:** run the same test again to prove the fix worked.
 
-It is a loop: tuning → retest repeats until NFRs are met.
+Tuning and retesting repeat until the targets are met.
 
 ## 4. NFR, SLA, SLO, KPI
 
-| Term | Meaning (my words) | Example |
+| Term | What it means | Example |
 |---|---|---|
-| **NFR** (non-functional requirement) | The measurable requirement I test against. | "p95 of Checkout ≤ 800 ms at 50 TPS with < 1 % errors." |
-| **SLA** (service level agreement) | A promise to a customer, usually with penalties if broken. | "The store is available 99.9 % per month; otherwise the customer gets a 10 % credit." |
-| **SLO** (service level objective) | Internal target, stricter than the SLA, so we never get near breaking it. | "99.95 % of requests succeed and p95 latency < 500 ms over a 30-day window." |
-| **KPI** (key performance indicator) | A number the business tracks to judge success. | "Checkout conversion rate", or "average orders per hour on Black Friday". |
+| NFR (non-functional requirement) | The measurable requirement I test against | p95 of Checkout ≤ 800 ms at 50 TPS with < 1% errors |
+| SLA (service level agreement) | A promise to a customer, often with a penalty if we break it | The store is up 99.9% of each month, or the customer gets a 10% credit |
+| SLO (service level objective) | Our own stricter target, so we stay safely inside the SLA | 99.95% of requests succeed and p95 stays under 500 ms over 30 days |
+| KPI (key performance indicator) | A number the business tracks to see how it is doing | Checkout conversion rate |
 
 ## 5. Core terms
 
-- **Virtual user (VU)** - a simulated user created by the load tool (a JMeter thread) that runs the script.
-- **Concurrency** - how many users are active at the same moment (not the same as total users).
-- **Transaction** - a named business step we measure, e.g. "Login" or "Add to basket"; may include several HTTP requests.
-- **TPS** (transactions per second) - how many transactions complete each second; the main load measure.
-- **Think time** - pause that imitates a real user reading/typing between steps.
-- **Pacing** - the fixed time between the start of one iteration and the next; controls TPS per user.
-- **Ramp-up** - the period over which users are added gradually instead of all at once.
-- **Steady state** - the period after ramp-up when load is constant; results are measured here.
-- **Response time** - time from sending a request to receiving the full response.
-- **Throughput** - work done per unit of time (requests/s, TPS or KB/s).
-- **Error rate** - failed requests ÷ total requests, as a percentage.
-- **Percentile** - pXX = XX % of requests were this fast or faster (p95 = 800 ms → 95 % ≤ 800 ms).
-- **Bottleneck** - the single resource that limits the whole system (CPU, DB lock, pool, network...).
+- **Virtual user:** a fake user created by the load tool. In JMeter it is a thread.
+- **Concurrency:** how many users are active at the same moment, which is not the total number of users.
+- **Transaction:** a named business step that I measure, such as "Add to basket". It can contain
+  several requests.
+- **TPS:** transactions completed per second.
+- **Think time:** the pause that copies a real user reading or typing.
+- **Pacing:** the gap from the start of one iteration to the start of the next. It controls how much
+  load each user creates.
+- **Ramp-up:** the time taken to bring users in gradually.
+- **Steady state:** the stretch after ramp-up where load stays constant. This is what I measure.
+- **Response time:** the time from sending a request to getting the full response back.
+- **Throughput:** how much work gets done per unit of time, such as requests or kilobytes per second.
+- **Error rate:** the percentage of requests that fail.
+- **Percentile:** p95 = 800 ms means 95% of requests took 800 ms or less.
+- **Bottleneck:** the one resource that is holding everything else back.
 
-## 6. Average vs median vs p90 by hand
+## 6. Average, median and p90 by hand
 
-Made-up response times (ms), 10 samples with one outlier:
+My ten made-up response times in ms, with one outlier:
 
 `120, 130, 125, 140, 135, 128, 132, 138, 122, 2000`
 
-Sorted: `120, 122, 125, 128, 130, 132, 135, 138, 140, 2000`
+In order: `120, 122, 125, 128, 130, 132, 135, 138, 140, 2000`
 
-- **Average** = sum ÷ count = (120+122+125+128+130+132+135+138+140+2000) ÷ 10 = **3170 ÷ 10 = 317 ms**
-- **Median** = middle of sorted list; with 10 values = average of 5th and 6th = (130 + 132) ÷ 2 = **131 ms**
-- **p90** (nearest-rank method): rank = ceil(0.90 × 10) = 9 → 9th value = **140 ms**
-  (JMeter / Excel interpolation methods may give a value between 140 and 2000; the method must be
-  stated in the report.)
+- **Average:** the total is 3170, and 3170 ÷ 10 = **317 ms**.
+- **Median:** the middle two values are 130 and 132, so (130 + 132) ÷ 2 = **131 ms**.
+- **p90:** using the nearest-rank method, 90% of 10 is the 9th value, which is **140 ms**. Tools that
+  interpolate give a higher number, so a report should say which method was used.
 
-What each hides:
+What each one hides:
 
-- **Average** hides the shape - one 2 s outlier makes everything look 2.5× slower than any normal user felt.
-- **Median** hides the tail completely - half of users could be suffering and the median would not move.
-- **p90** hides the worst 10 % - here it shows 140 ms, while 1 user in 10 waited 2 seconds.
+- **Average:** it hides what a typical user felt. One slow request pushed it to more than double the
+  normal time.
+- **Median:** it hides the slow end completely. Nearly half the requests could get much worse and it
+  would barely change.
+- **p90:** it hides the worst 10%. It says 140 ms, but one request in ten took 2 seconds.
 
-→ Always report several percentiles (p50, p90, p95, p99) plus max, never the average alone.
+So I should report several percentiles and the maximum, not just one number.
 
-## 7. USE and RED methods
+## 7. USE and RED
 
-- **USE** (for each *resource*: CPU, memory, disk, network, DB pool) - check **U**tilisation (how
-  busy), **S**aturation (how much work is queued waiting) and **E**rrors; it finds *which resource* is the bottleneck.
-- **RED** (for each *service / endpoint*) - check **R**ate (requests per second), **E**rrors (failed
-  per second) and **D**uration (response-time distribution); it shows *what the user experiences*.
+- **USE** is for each resource (CPU, memory, disk, network): check **utilisation** (how busy it is),
+  **saturation** (how much work is waiting) and **errors**.
+- **RED** is for each service: check **rate** (requests per second), **errors** (how many fail) and
+  **duration** (how long they take).
 
-## 8. Self-check (from D1.3)
+USE helps me find which resource is struggling. RED shows what users are experiencing.
 
-> "Which test type answers 'Will it handle peak traffic?', 'Does memory leak overnight?' and
-> 'Where does it break?' - and what NFR would each need?"
+## 8. Self-check: which test answers which question?
 
-| Question | Test type | NFR it needs |
+| Question | Test | NFR it needs |
 |---|---|---|
-| Will it handle peak traffic? | **Load test** at peak load (or spike test for sudden peaks) | "p95 Checkout ≤ 800 ms at 50 TPS peak with < 1 % errors." |
-| Does memory leak overnight? | **Soak / endurance test** (8-12 h at normal load) | "Over 8 h at 30 TPS, p95 stays within 10 % of the first hour, memory returns to baseline after GC, errors < 0.5 %." |
-| Where does it break? | **Stress test** (increase load step by step past peak) | "System must handle at least 2× peak (100 TPS) before p95 > 2 s or errors > 5 %, and recover within 5 min when load drops." |
+| Will it handle peak traffic? | Load test at peak load (spike test if the peak is sudden) | p95 of Checkout ≤ 800 ms at 50 TPS with < 1% errors |
+| Does memory leak overnight? | Soak test, 8 to 12 hours at normal load | Over 8 hours at 30 TPS, p95 stays within 10% of the first hour, memory does not keep growing and errors stay under 0.5% |
+| Where does it break? | Stress test, raising load in steps past the peak | Handles at least 100 TPS (twice the peak) before p95 passes 2 s or errors pass 5%, and recovers within 5 minutes |
 
 ## 9. Self-check questions from "The big picture" (1-3 · Start here page)
 

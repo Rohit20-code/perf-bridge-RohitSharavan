@@ -37,7 +37,7 @@ jmeter.bat --version     -> 5.6.3 (uses Temurin 17 via JM_LAUNCH)
 - [x] Install .NET 8 SDK (installed with admin credentials)
 - [x] `dotnet dev-certs https --trust` (trusted localhost cert, valid to 2027-06-01)
 - [x] Open JMeter GUI, check Options > Plugins Manager - screenshot
-- [ ] SSMS: connect to `(localdb)\MSSQLLocalDB` (Windows Authentication), open `eShopCatalog_RohitSharavan` and `eShopIdentity_RohitSharavan` - screenshot
+- [x] SSMS: connect to `(localdb)\MSSQLLocalDB` (Windows Authentication), open `eShopCatalog_RohitSharavan` and `eShopIdentity_RohitSharavan` - screenshot
 
 ## Screenshots
 
@@ -45,7 +45,9 @@ jmeter.bat --version     -> 5.6.3 (uses Temurin 17 via JM_LAUNCH)
 
 ![JMeter Plugins Manager](screenshots/plugins-manager.png)
 
-- SSMS databases: _add here_
+- SSMS databases:
+
+![SSMS showing both eShop databases](screenshots/ssms-databases.png)
 
 ## Self-check: which tool does what?
 
