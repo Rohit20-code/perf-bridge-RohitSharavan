@@ -50,7 +50,7 @@
 
 - [ ] Day 1: the three "The big picture" self-check questions
 - [ ] Day 1: test the remaining TodoApi endpoints in Swagger UI
-- [ ] Push to GitHub
+- [x] Push to GitHub
 
 ## Today's most important idea (60 seconds)
 
