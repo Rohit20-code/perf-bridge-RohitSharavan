@@ -76,7 +76,7 @@ Hard-coding the slug, tested with a copy of the script (`-Jusers=1`, 2 loops):
 ## Still open
 
 - [ ] D3.7: re-read the drafted answers in [day03-selfcheck.md](day03-selfcheck.md) and put them in my own words
-- [ ] Push Day 3 to GitHub
+- [x] Push Day 3 to GitHub
 - [ ] Day 1: the three "The big picture" self-check questions
 - [ ] Day 1: test the remaining TodoApi endpoints in Swagger UI
 
