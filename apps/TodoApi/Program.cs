@@ -1,7 +1,32 @@
+using System.Threading.RateLimiting;
 using Microsoft.EntityFrameworkCore;
 using TodoApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Rate limiting (Day 4, D4.6): fixed window, 10 requests per 10 seconds, answered with 429.
+// It is switched off unless RateLimit__Enabled=true is set, so the earlier labs keep working.
+var rateLimitEnabled = builder.Configuration.GetValue<bool>("RateLimit:Enabled");
+if (rateLimitEnabled)
+{
+    builder.Services.AddRateLimiter(options =>
+    {
+        options.RejectionStatusCode = StatusCodes.Status429TooManyRequests;
+        options.OnRejected = (context, _) =>
+        {
+            context.HttpContext.Response.Headers.RetryAfter = "10";
+            return ValueTask.CompletedTask;
+        };
+        options.GlobalLimiter = PartitionedRateLimiter.Create<HttpContext, string>(_ =>
+            RateLimitPartition.GetFixedWindowLimiter("all-requests", _ => new FixedWindowRateLimiterOptions
+            {
+                PermitLimit = 10,
+                Window = TimeSpan.FromSeconds(10),
+                QueueLimit = 0,
+                AutoReplenishment = true,
+            }));
+    });
+}
 
 // Add services to the container.
 
@@ -22,6 +47,11 @@ if (app.Environment.IsDevelopment())
 }
 
 app.UseHttpsRedirection();
+
+if (rateLimitEnabled)
+{
+    app.UseRateLimiter();
+}
 
 app.UseAuthorization();
 
