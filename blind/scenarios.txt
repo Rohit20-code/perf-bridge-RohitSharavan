@@ -1,0 +1,3 @@
+highcpu|C:\tools\apache-jmeter-5.6.3\bin\jmeter.bat -n -t scripts/day07-diag.jmx -l results/blind.jtl -Jpath=/api/diagscenario/highcpu/2000 -Jusers=20 -Jrampup=2 -Jduration=20
+memleak|C:\tools\apache-jmeter-5.6.3\bin\jmeter.bat -n -t scripts/day07-diag.jmx -l results/blind.jtl -Jpath=/api/diagscenario/memleak/2048 -Jusers=10 -Jrampup=2 -Jduration=20
+starvation|C:\tools\apache-jmeter-5.6.3\bin\jmeter.bat -n -t scripts/day07-diag.jmx -l results/blind.jtl -Jpath=/api/diagscenario/taskwait -Jusers=40 -Jrampup=2 -Jduration=20

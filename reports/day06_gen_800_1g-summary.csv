@@ -1,0 +1,3 @@
+label,samples,errors,error_pct,avg_ms,p90_ms,p95_ms,p99_ms,max_ms,throughput_rps
+01_GET_todo_status_200,45652,0,0.0,193.57,323.0,860.0,2428.49,10396.0,2403.12
+Total,45652,0,0.0,193.57,323.0,860.0,2428.49,10396.0,2403.12

@@ -14,3 +14,7 @@ apps/aspnetcore-realworld-example-app/
 # Lighthouse run output
 .lighthouseci/
 lighthouse/runs/
+
+# Application logs
+logs/
+node_modules/
